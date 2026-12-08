@@ -56,11 +56,65 @@ a.crow:hover .crow__a { transform: translate(4px, -4px); }
 /* portrait beside the page title */
 .page-contact .phead__inner { grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(1.5rem, 4vw, 4rem); align-items: start; grid-template-rows: auto auto auto 1fr; }
 .page-contact .phead__inner > * { grid-column: 1; }
-.cport { grid-column: 2 !important; grid-row: 1 / span 4; width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 5; margin: 0; border-radius: 10px; overflow: hidden; transform: rotate(1.6deg); box-shadow: var(--shadow-2); border: 1px solid var(--line-strong); background: #efe6d8; transition: transform 0.7s var(--ease); }
-.cport:hover { transform: rotate(0deg) translateY(-6px); }
-.cport img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+.cport {
+  position: relative;
+  grid-column: 2 !important;
+  grid-row: 1 / span 4;
+  width: clamp(240px, 26vw, 380px);
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  transform: perspective(900px) rotate(1.6deg);
+  box-shadow: var(--shadow-2);
+  border: 1px solid var(--line-strong);
+  background: #efe6d8;
+  will-change: transform;
+  animation: cport-in 0.9s var(--ease) both, cport-motion 8s ease-in-out 0.9s infinite;
+}
+.cport::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.28) 50%, transparent 62%);
+  mix-blend-mode: soft-light;
+  transform: translateX(-100%);
+  animation: cport-sheen 6s ease-in-out 1.4s infinite;
+}
+.cport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  will-change: transform;
+  animation: cport-photo 10s ease-in-out infinite alternate;
+}
+@keyframes cport-in {
+  from { opacity: 0; transform: perspective(900px) translateY(26px) rotateX(8deg) rotate(4deg) scale(0.94); }
+  to { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg) rotate(1.6deg) scale(1); }
+}
+@keyframes cport-motion {
+  0%, 100% { transform: perspective(900px) translateY(0) rotateX(0deg) rotateY(0deg) rotate(1.6deg); }
+  25% { transform: perspective(900px) translateY(-8px) rotateX(2.5deg) rotateY(-3deg) rotate(0.4deg); }
+  50% { transform: perspective(900px) translateY(-4px) rotateX(-1.5deg) rotateY(3deg) rotate(2.2deg); }
+  75% { transform: perspective(900px) translateY(-10px) rotateX(2deg) rotateY(2deg) rotate(0.8deg); }
+}
+@keyframes cport-photo {
+  0% { transform: scale(1.02) translate3d(0, 0, 0); }
+  50% { transform: scale(1.07) translate3d(-1.5%, -1%, 0); }
+  100% { transform: scale(1.04) translate3d(1.5%, 1%, 0); }
+}
+@keyframes cport-sheen {
+  0%, 45% { transform: translateX(-100%); }
+  65%, 100% { transform: translateX(100%); }
+}
 @media (max-width: 760px) {
   .page-contact .phead__inner { grid-template-columns: 1fr; }
   .cport { grid-column: 1 !important; grid-row: auto; order: 5; width: min(100%, 320px); margin: 0.6rem 0 2rem; }
 }
-@media (prefers-reduced-motion: reduce) { .cport, .cport:hover { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .cport, .cport img { animation: none; transform: none; }
+  .cport { transform: rotate(1.6deg); }
+  .cport::after { display: none; }
+}
