@@ -120,6 +120,7 @@
         '<div class="pcard__head"><h3 class="pcard__title">' + esc(p.title) + '</h3><span class="pcard__kind">' + esc(p.kind) + "</span>" + (p.latest ? '<span class="pcard__badge">latest</span>' : "") + "</div>" +
         '<p class="pcard__desc">' + esc(p.desc.replace(" (check)", "")) + "</p>" +
         (p.fact ? '<p class="pcard__fact">' + esc(p.fact) + "</p>" : "") +
+        (p.note ? '<p class="pcard__note">' + esc(p.note) + "</p>" : "") +
         '<ul class="pcard__tags">' + p.tags.map(function (t) { return '<li class="tag">' + esc(t) + "</li>"; }).join("") + "</ul>" +
         '<div class="pcard__links">' + main + extra + "</div>" +
       "</div>";
