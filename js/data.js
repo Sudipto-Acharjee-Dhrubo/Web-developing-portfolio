@@ -26,11 +26,11 @@ window.DATA = {
       id: "dermovlm", cat: "ml", visual: "derm", featured: true,
       title: "DermoVLM-C",
       kind: "Capstone · CSE 4098",
-      desc: "An explainable vision-language framework for skin-lesion classification. An ensemble of ResNet-50, Swin-T and EfficientNet-B0 makes the call, BiomedCLIP retrieves similar cases, and the system abstains when it is not confident enough to answer.",
+      desc: "An explainable vision-language framework for skin-lesion classification, with a live web review interface for dermatologists (dermovlm-c.vercel.app). An ensemble of ResNet-50, Swin-T and EfficientNet-B0 makes the call, BiomedCLIP retrieves similar cases, and the system abstains when it is not confident enough to answer.",
       fact: "Abstention lifts melanoma sensitivity to as much as 0.943 on the cases it chooses to answer.",
       note: "Note: The full source code and dataset will be made publicly available upon publication of our upcoming paper.",
       tags: ["Deep learning", "BiomedCLIP", "MedSAM", "Qwen2-VL", "Gradio"],
-      repo: "DermoVLM-C-Capstone", demo: null
+      repo: "DermoVLM-C-Capstone", demo: "https://dermovlm-c.vercel.app/"
     },
     {
       id: "aalopoth", visual: "path", cat: "", latest: true,
